@@ -1,0 +1,28 @@
+name: Descompactar ZIP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar unzip
+        run: sudo apt-get install unzip
+
+      - name: Descompactar ZIP
+        run: unzip ObraSmart_flutter_skeleton.zip -d .
+
+      - name: Remover o arquivo ZIP
+        run: rm ObraSmart_flutter_skeleton.zip
+
+      - name: Commitar os arquivos descompactados
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add .
+          git commit -m "Descompacta o projeto automaticamente"
+          git push
