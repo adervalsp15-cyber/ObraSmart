@@ -20,6 +20,8 @@ jobs:
         run: flutter pub get
 
       - name: Compilar APK (release)
+      - name: Criar estrutura Android (caso falte)
+      run: flutter create .
         run: flutter build apk --release
 
       - name: Publicar APK como artefato
